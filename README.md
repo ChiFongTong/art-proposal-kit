@@ -57,14 +57,16 @@ cd my-art-proposal
 
 如果你只是想先建立一份 proposal 工作區，可以用 `uvx`。它會臨時下載並執行工具，不需要你先安裝整個專案。
 
+目前 GitHub repo 是 [ChiFongTong/art-proposal-kit](https://github.com/ChiFongTong/art-proposal-kit)。
+
 ```text
-uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git art-proposal init --adapter codex
+uvx --from git+https://github.com/ChiFongTong/art-proposal-kit.git art-proposal init --adapter codex
 ```
 
 如果你使用 Claude Code，可以改成：
 
 ```text
-uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git art-proposal init --adapter claude-code
+uvx --from git+https://github.com/ChiFongTong/art-proposal-kit.git art-proposal init --adapter claude-code
 ```
 
 ### 選項 B：安裝一次，之後直接使用
@@ -74,7 +76,7 @@ uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git art-proposal init
 如果只是偶爾使用，不建議直接裝在本機；請優先使用上面的 `uvx` 一次性方式，避免之後需要管理工具版本、升級或移除。
 
 ```text
-uv tool install art-proposal-kit --from git+https://github.com/<owner>/Art_Proposal_Kit.git
+uv tool install art-proposal-kit --from git+https://github.com/ChiFongTong/art-proposal-kit.git
 ```
 
 安裝後使用：
@@ -164,7 +166,7 @@ Art Proposal Kit 會要求 AI 助手替重要資訊標示狀態：
 你要做：
 
 ```text
-uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git art-proposal init --adapter codex
+uvx --from git+https://github.com/ChiFongTong/art-proposal-kit.git art-proposal init --adapter codex
 ```
 
 會產生：
@@ -309,7 +311,7 @@ Review 會檢查四件事：
 你可以隨時執行：
 
 ```text
-uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git art-proposal check
+uvx --from git+https://github.com/ChiFongTong/art-proposal-kit.git art-proposal check
 ```
 
 它會告訴你目前工作區缺什麼，以及建議下一步做哪個階段。
