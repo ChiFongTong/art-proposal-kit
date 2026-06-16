@@ -4,7 +4,7 @@
 
 ## 1. CLI-assisted Root Proposal Workspace
 
-Art Proposal Kit v2 是一套 CLI-assisted Markdown Harness。它可以使用 `art-proposal` CLI 建立工作區、檢查文件完整性與顯示 command index，但不啟動 agent runtime、不呼叫 LLM、不建立資料庫或 Web App。
+Art Proposal Kit 是一套 CLI-assisted Markdown Harness。它可以使用 `art-proposal` CLI 建立工作區、檢查文件完整性與顯示 command index，但不啟動 agent runtime、不呼叫 LLM、不建立資料庫或 Web App。
 
 每個使用 Art Proposal Kit 的資料夾都只代表一個 proposal workspace。該資料夾中的 `.art-proposal/` 只服務同一資料夾根目錄下的提案文件，例如 `dossier.md`、`brief.md`、`art-spec.md`、`review.md` 與 `proposal.md`。
 
@@ -97,7 +97,7 @@ can_proceed:
 
 ## 9. 禁止事項
 
-Art Proposal Kit v2 不得要求：
+Art Proposal Kit 不得要求：
 
 - 使用特定 LLM provider。
 - 啟動伺服器、資料庫或背景服務。

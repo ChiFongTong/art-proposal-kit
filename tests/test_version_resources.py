@@ -54,12 +54,14 @@ class VersionResourceTests(unittest.TestCase):
     def test_bundled_and_initialized_kit_json_use_current_version(self) -> None:
         bundled = json.loads(harness_template().joinpath("kit.json").read_text(encoding="utf-8"))
         self.assertEqual(bundled["kit_version"], "0.0.1")
+        self.assertNotIn("layout_version", bundled)
 
         with self.workspace_tmp() as root:
             init_workspace(root)
             initialized = json.loads((root / ".art-proposal" / "kit.json").read_text(encoding="utf-8"))
 
         self.assertEqual(initialized["kit_version"], "0.0.1")
+        self.assertNotIn("layout_version", initialized)
 
     def test_check_json_reports_current_version(self) -> None:
         with self.workspace_tmp() as root:
@@ -68,6 +70,17 @@ class VersionResourceTests(unittest.TestCase):
 
         payload = json.loads(to_json(report))
         self.assertEqual(payload["version"], "0.0.1")
+
+    def test_public_docs_do_not_use_stale_version_labels(self) -> None:
+        paths = [ROOT / "README.md"]
+        harness_root = Path("src/art_proposal_kit/harness_template/.art-proposal")
+        paths.extend((ROOT / harness_root).rglob("*.md"))
+        paths.append(ROOT / harness_root / "kit.json")
+
+        for path in paths:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("Art Proposal Kit v2", text, str(path))
+            self.assertNotIn("2.0.0", text, str(path))
 
 
 if __name__ == "__main__":

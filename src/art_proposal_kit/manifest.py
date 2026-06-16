@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 KIT_VERSION = "0.0.1"
-LAYOUT_VERSION = 2
 WORKSPACE_MODEL = "root_proposal"
 
 ADAPTERS = {"codex", "claude-code"}
@@ -81,5 +80,4 @@ PROPOSAL_SOURCE_FILES = [
 @dataclass(frozen=True)
 class HarnessManifest:
     kit_version: str = KIT_VERSION
-    layout_version: int = LAYOUT_VERSION
     workspace_model: str = WORKSPACE_MODEL

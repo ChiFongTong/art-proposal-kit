@@ -1,6 +1,6 @@
 # Adapter: Claude Code
 
-This adapter explains how to use Art Proposal Kit v2 in Claude Code with the `art-proposal` CLI and root-level proposal files.
+This adapter explains how to use Art Proposal Kit in Claude Code with the `art-proposal` CLI and root-level proposal files.
 
 ## Setup
 
