@@ -6,12 +6,13 @@ Use this command before packaging a formal proposal.
 
 1. `.art-proposal/constitution.md`
 2. `.art-proposal/workflow.md`
-3. `.art-proposal/agents/gate-reviewer.md`
-4. `.art-proposal/templates/review.md`
-5. `.art-proposal/rubrics/grounding-gate.md`
-6. `.art-proposal/rubrics/capability-gate.md`
-7. `.art-proposal/rubrics/proposal-gate.md`
-8. `.art-proposal/rubrics/submission-gate.md`
+3. `.art-proposal/context-budget.md`
+4. `.art-proposal/agents/gate-reviewer.md`
+5. `.art-proposal/templates/review.md`
+6. `.art-proposal/rubrics/grounding-gate.md`
+7. `.art-proposal/rubrics/capability-gate.md`
+8. `.art-proposal/rubrics/proposal-gate.md`
+9. `.art-proposal/rubrics/submission-gate.md`
 
 ## Mode
 
@@ -35,4 +36,3 @@ Grounded Mode.
 ## Stop Conditions
 
 If any gate is `block`, do not run `art.package`.
-

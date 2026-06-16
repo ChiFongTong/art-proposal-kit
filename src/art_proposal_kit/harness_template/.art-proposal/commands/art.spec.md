@@ -6,11 +6,12 @@ Use this command to create the artistic specification after intake and clarifica
 
 1. `.art-proposal/constitution.md`
 2. `.art-proposal/workflow.md`
-3. `.art-proposal/agents/creative-director.md`
-4. `.art-proposal/templates/dossier.md`
-5. `.art-proposal/templates/brief.md`
-6. `.art-proposal/templates/art-spec.md`
-7. `.art-proposal/rubrics/grounding-gate.md`
+3. `.art-proposal/context-budget.md`
+4. `.art-proposal/agents/creative-director.md`
+5. `.art-proposal/templates/dossier.md`
+6. `.art-proposal/templates/brief.md`
+7. `.art-proposal/templates/art-spec.md`
+8. `.art-proposal/rubrics/grounding-gate.md`
 
 ## Mode
 

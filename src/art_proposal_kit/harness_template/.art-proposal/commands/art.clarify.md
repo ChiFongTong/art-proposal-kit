@@ -6,8 +6,9 @@ Use this command to reduce ambiguity before generating Art Spec, Technical Plan,
 
 1. `.art-proposal/constitution.md`
 2. `.art-proposal/workflow.md`
-3. `.art-proposal/templates/dossier.md`
-4. `.art-proposal/templates/brief.md`
+3. `.art-proposal/context-budget.md`
+4. `.art-proposal/templates/dossier.md`
+5. `.art-proposal/templates/brief.md`
 
 ## Mode
 
@@ -34,4 +35,3 @@ Grounded Mode.
 ## Stop Conditions
 
 Do not ask questions already answerable from existing files. Do not use unanswered assumptions as confirmed facts.
-

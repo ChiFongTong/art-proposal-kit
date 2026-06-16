@@ -6,10 +6,11 @@ Use this command when the user provides documents, artwork notes, technical file
 
 1. `.art-proposal/constitution.md`
 2. `.art-proposal/workflow.md`
-3. `.art-proposal/agents/context-curator.md`
-4. `.art-proposal/templates/dossier.md`
-5. `.art-proposal/templates/submission-brief.md`
-6. `.art-proposal/rubrics/grounding-gate.md`
+3. `.art-proposal/context-budget.md`
+4. `.art-proposal/agents/context-curator.md`
+5. `.art-proposal/templates/dossier.md`
+6. `.art-proposal/templates/submission-brief.md`
+7. `.art-proposal/rubrics/grounding-gate.md`
 
 ## Mode
 

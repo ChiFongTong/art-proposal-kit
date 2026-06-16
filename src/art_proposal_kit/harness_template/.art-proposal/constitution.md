@@ -2,11 +2,20 @@
 
 本文件是 Art Proposal Kit 的最高優先級規範。任何 agent、command、template 或 rubric 若與本文件衝突，必須以本文件為準。
 
-## 1. One-time Usage Only
+## 1. CLI-assisted Root Proposal Workspace
 
-Art Proposal Kit v1 是可手動複製的文件 Harness，不是 CLI、runtime、資料庫、Web App 或 agent framework。
+Art Proposal Kit v2 是一套 CLI-assisted Markdown Harness。它可以使用 `art-proposal` CLI 建立工作區、檢查文件完整性與顯示 command index，但不啟動 agent runtime、不呼叫 LLM、不建立資料庫或 Web App。
 
-使用方式是將 `.art-proposal/` 複製到任意創作專案，並在該專案中建立 `proposals/001-project-name/` 來保存實際提案文件。
+每個使用 Art Proposal Kit 的資料夾都只代表一個 proposal workspace。該資料夾中的 `.art-proposal/` 只服務同一資料夾根目錄下的提案文件，例如 `dossier.md`、`brief.md`、`art-spec.md`、`review.md` 與 `proposal.md`。
+
+CLI 的責任限於：
+
+- 安裝或重新安裝 `.art-proposal/` harness。
+- 從 template 建立缺失的起始文件 `dossier.md` 與 `brief.md`。
+- 檢查 harness 與 proposal 文件的存在狀態。
+- 提示下一個應由 AI Agent 或使用者執行的 `art.*` command。
+
+CLI 不得自動生成創作內容、替使用者做藝術判斷、執行 gate 評分、呼叫模型或將未確認內容寫入正式 proposal。
 
 ## 2. 創作主權
 
@@ -84,13 +93,14 @@ required_actions:
 can_proceed:
 ```
 
+若 `review.md` 未明確允許 package，AI Agent 不得執行 `art.package`。
+
 ## 9. 禁止事項
 
-Art Proposal Kit v1 不得要求：
+Art Proposal Kit v2 不得要求：
 
-- 安裝 CLI 或套件。
-- 啟動伺服器或資料庫。
 - 使用特定 LLM provider。
-- 執行程式化初始化、同步或升級流程。
+- 啟動伺服器、資料庫或背景服務。
 - 建立長期 CMS、RAG 系統或工作室作業系統。
-
+- 自動替使用者決定創作方向。
+- 把未確認理論、藝術家案例或高風險技術寫入正式主方案。

@@ -6,12 +6,13 @@ Use this command to produce technical and production plans that fit the Art Spec
 
 1. `.art-proposal/constitution.md`
 2. `.art-proposal/workflow.md`
-3. `.art-proposal/agents/technical-producer.md`
-4. `.art-proposal/templates/dossier.md`
-5. `.art-proposal/templates/art-spec.md`
-6. `.art-proposal/templates/technical-plan.md`
-7. `.art-proposal/templates/production-plan.md`
-8. `.art-proposal/rubrics/capability-gate.md`
+3. `.art-proposal/context-budget.md`
+4. `.art-proposal/agents/technical-producer.md`
+5. `.art-proposal/templates/dossier.md`
+6. `.art-proposal/templates/art-spec.md`
+7. `.art-proposal/templates/technical-plan.md`
+8. `.art-proposal/templates/production-plan.md`
+9. `.art-proposal/rubrics/capability-gate.md`
 
 ## Mode
 
@@ -34,4 +35,3 @@ Grounded Mode.
 ## Stop Conditions
 
 Do not propose a core technical mechanism that lacks confirmed capability, confirmed support, or a downgrade plan.
-

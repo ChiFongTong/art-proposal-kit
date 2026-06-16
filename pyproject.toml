@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "art-proposal-kit"
+version = "0.0.1"
+description = "CLI-assisted Markdown harness for grounded new media art proposals."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12",
+]
+authors = [
+  { name = "Art Proposal Kit" },
+]
+license = { text = "MIT" }
+keywords = ["art", "proposal", "ai", "cli", "markdown"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+art-proposal = "art_proposal_kit.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+art_proposal_kit = [
+  "harness_template/.art-proposal/*",
+  "harness_template/.art-proposal/**/*",
+]

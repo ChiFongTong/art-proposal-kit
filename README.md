@@ -1,97 +1,151 @@
 # Art Proposal Kit
 
-Art Proposal Kit 是一套面向新媒體藝術創作計劃案的輕量規格驅動 Harness。v1 採用 **One-time Usage only**：不提供 CLI、不提供初始化工具、不啟動 runtime，也不依賴任何特定 AI 供應商。
+Art Proposal Kit 是一套面向新媒體藝術創作計劃案的 CLI-assisted Markdown Harness。v2 使用 `art-proposal` CLI 建立工作區、檢查文件完整性與列出 command index；實際的創作整理、spec、plan、review 與 package 仍由使用者和 AI Agent 依 Markdown command 文件完成。
 
-它的核心是一組可直接複製到創作專案中的 Markdown 規格文件，讓 Codex、Claude Code 或其他 AI Agent 能在明確約束下，協助使用者從初步創作發想到可實作、可提交的計劃書。
+核心原則是：CLI 只做 scaffolding、check、navigation，不生成藝術內容、不呼叫 LLM、不取代 gate review。
 
-## What Is Included
+## One-time Usage
 
-```text
-.art-proposal/
-  constitution.md
-  workflow.md
-  templates/
-    dossier.md
-    brief.md
-    art-spec.md
-    research.md
-    technical-plan.md
-    production-plan.md
-    proposal.md
-    review.md
-    submission-brief.md
-  commands/
-    art.intake.md
-    art.ingest.md
-    art.clarify.md
-    art.spec.md
-    art.plan.md
-    art.review.md
-    art.package.md
-  agents/
-    context-curator.md
-    creative-director.md
-    technical-producer.md
-    proposal-editor.md
-    gate-reviewer.md
-  rubrics/
-    grounding-gate.md
-    capability-gate.md
-    proposal-gate.md
-    submission-gate.md
-  adapters/
-    codex.md
-    claude-code.md
-```
-
-`.art-proposal/constitution.md` 是最高優先級規範。所有 agent、command、template 與 rubric 都必須遵守它。
-
-## Minimal Usage
-
-1. 將 `.art-proposal/` 複製到你的創作專案或提案工作資料夾。
-2. 在該專案建立提案目錄，例如：
+Art Proposal Kit 的一般使用入口是 `uvx`。先建立並進入一個 proposal workspace，再執行一次性初始化：
 
 ```text
-proposals/
-  001-project-name/
+mkdir my-art-proposal
+cd my-art-proposal
+uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git@v0.0.1 art-proposal init --adapter codex
 ```
 
-3. 請 AI Agent 先讀取：
+如果還沒有 release tag，可使用目前 Git 分支版本：
+
+```text
+uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git art-proposal init --adapter codex
+```
+
+因為 Python package 名稱是 `art-proposal-kit`，CLI command 名稱是 `art-proposal`，所以從 GitHub 執行時必須使用 `uvx --from ... art-proposal ...`。
+
+## Quick Start
+
+1. 建立並進入一個 proposal workspace。這個資料夾只對應一個 proposal。
+2. 使用 uvx 初始化：
+
+```text
+uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git@v0.0.1 art-proposal init --adapter codex
+```
+
+3. 檢查狀態：
+
+```text
+uvx --from git+https://github.com/<owner>/Art_Proposal_Kit.git@v0.0.1 art-proposal check
+```
+
+4. 請 AI Agent 依提示讀取：
 
 ```text
 .art-proposal/constitution.md
 .art-proposal/workflow.md
+.art-proposal/context-budget.md
+.art-proposal/commands/art.intake.md
 ```
 
-4. 從 `commands/art.intake.md` 開始，建立：
+5. 從 `art.intake` 開始建立或更新：
 
 ```text
-proposals/001-project-name/dossier.md
-proposals/001-project-name/brief.md
+dossier.md
+brief.md
 ```
 
-5. 依序執行 ingestion、clarification、spec、plan、review。
-6. 只有在 `review.md` 判定可 package 時，才執行 `commands/art.package.md` 產出正式 `proposal.md`。
+6. 依序執行 ingestion、clarification、spec、plan、review。
+7. 只有在 `review.md` 判定可 package 時，才執行 `art.package` 產出 `proposal.md`。
 
-## Suggested Project Layout
+## Local Development
+
+開發本 repo 時可使用 editable install：
 
 ```text
-my-art-project/
+python -m pip install -e .
+```
+
+或直接用本地來源測試 uvx：
+
+```text
+uvx --from . art-proposal version
+```
+
+安裝後會提供：
+
+```text
+art-proposal
+```
+
+## Workspace Layout
+
+```text
+my-proposal-workspace/
   .art-proposal/
-  proposals/
-    001-project-name/
-      dossier.md
-      submission-brief.md
-      brief.md
-      art-spec.md
-      research.md
-      technical-plan.md
-      production-plan.md
-      review.md
-      proposal.md
+    kit.json
+    constitution.md
+    workflow.md
+    context-budget.md
+    commands/
+      art.init.md
+      art.check.md
+      art.intake.md
+      art.ingest.md
+      art.clarify.md
+      art.spec.md
+      art.plan.md
+      art.review.md
+      art.package.md
+      index.md
+    templates/
+    agents/
+    rubrics/
+    adapters/
+  dossier.md
+  brief.md
+  submission-brief.md
+  research.md
+  art-spec.md
+  technical-plan.md
+  production-plan.md
+  review.md
+  proposal.md
 ```
 
-`proposals/` 不屬於 Harness 本體；它是每個創作專案自己的提案輸出區。
+不要在 workspace 內建立 `proposals/001-*` 或 `proposal/` 子資料夾保存主要產物。每個資料夾就是一個 proposal workspace。
+
+## CLI
+
+```text
+art-proposal init [--adapter codex|claude-code] [--force]
+art-proposal check [--json]
+art-proposal commands [--json]
+art-proposal version
+```
+
+### `init`
+
+`art-proposal init` 永遠初始化目前資料夾。它會：
+
+- 安裝 `.art-proposal/`。
+- 建立缺失的 `dossier.md` 與 `brief.md`。
+- 不建立 `proposal/` 或 `proposals/`。
+- 預設不覆寫任何既有檔案。
+- `--force` 只重新安裝 `.art-proposal/`，不覆寫 proposal 產物。
+
+### `check`
+
+`art-proposal check` 檢查：
+
+- `.art-proposal/` 是否完整。
+- `dossier.md`、`brief.md` 是否存在。
+- 下一個建議 command。
+- `review.md` 或 `proposal.md` 是否比主要來源舊。
+
+`--json` 可輸出給 CI 或 agent 使用的結構化結果。
+
+### `commands`
+
+`art-proposal commands` 顯示 `art.*` command index，包含對應文件、用途、主要輸出與下一步提示。
 
 ## Core Method
 
@@ -109,7 +163,7 @@ Art Proposal Kit 的第一原則不是讓 AI 更會自由發想，而是讓 AI �
 
 ### Living Dossier
 
-`dossier.md` 是每個提案的動態上下文資料層。它保存使用者逐步確認的風格、理論、案例、技術、限制、文件來源與決策歷程。
+`dossier.md` 是每個 proposal workspace 的動態上下文資料層。它保存使用者逐步確認的風格、理論、案例、技術、限制、文件來源與決策歷程。
 
 正式 proposal 不應直接從一次對話生成，而應先經過 dossier、art spec、technical plan、production plan 與 review。
 
@@ -127,6 +181,8 @@ Art Proposal Kit 的第一原則不是讓 AI 更會自由發想，而是讓 AI �
 
 | Stage | Command | Output |
 | --- | --- | --- |
+| Init | `art-proposal init` | `.art-proposal/`, `dossier.md`, `brief.md` |
+| Check | `art-proposal check` | status, next command |
 | Intake | `commands/art.intake.md` | `dossier.md`, `brief.md` |
 | Ingestion | `commands/art.ingest.md` | updated `dossier.md`, `research.md`, `submission-brief.md` |
 | Clarification | `commands/art.clarify.md` | updated `dossier.md`, questions |
@@ -137,7 +193,7 @@ Art Proposal Kit 的第一原則不是讓 AI 更會自由發想，而是讓 AI �
 
 ## Quality Gates
 
-Art Proposal Kit v1 提供四個品質門檻：
+Art Proposal Kit 提供四個品質門檻：
 
 - `grounding-gate.md`：檢查核心主張是否有來源，AI 建議是否被正確標示。
 - `capability-gate.md`：檢查技術與製作是否落在 Capability Envelope 內。
@@ -158,24 +214,25 @@ can_proceed:
 
 ## Adapter Guidance
 
-目前 v1 優先支援：
+目前優先支援：
 
-- Codex：見 `.art-proposal/adapters/codex.md`
-- Claude Code：見 `.art-proposal/adapters/claude-code.md`
+- Codex：`.art-proposal/adapters/codex.md`
+- Claude Code：`.art-proposal/adapters/claude-code.md`
 
-Adapter 只描述如何讓不同 AI Agent 使用這套文件；它們不要求額外工具、套件、slash command 或服務。
+Adapter 只描述如何讓不同 AI Agent 使用這套文件；它們不要求額外 runtime、slash command 或服務。
 
 ## Non-goals
 
-Art Proposal Kit v1 明確不做：
+Art Proposal Kit v2 不做：
 
-- CLI、初始化器、同步器或升級器。
-- package metadata、依賴管理、資料庫或 Web UI。
+- LLM provider integration。
 - agent runtime、多代理編排框架或 LLM bridge。
+- 資料庫、Web UI、CMS 或 RAG 系統。
+- 多 proposal workspace 管理。
 - ComfyUI、TouchDesigner、Ableton、硬體或其他創作工具串接。
 - 自動替使用者決定創作方向。
 - 把未確認理論、藝術家案例或高風險技術寫入正式主方案。
 
 ## Implementation Status
 
-目前已提供 v1 One-time Usage 文件 Harness。下一步若要延伸，應優先在不破壞可複製性的前提下補強模板、rubric 與 adapter，而不是先建立 runtime。
+目前提供 v2 Python + Typer CLI-assisted Markdown Harness。CLI 的職責是初始化、檢查與導引；正式 proposal 仍必須由 grounded workflow 與 quality gates 控制。
